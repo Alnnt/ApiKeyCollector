@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>管理员 - API Keys</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1>已提交的 API Keys</h1>
+        <p class="lead">按提交时间降序显示，页面只读。</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="toolbar">
+        <a class="btn ghost" href="{{ url_for('main.admin_logout') }}">登出</a>
+        <input id="search" class="search" placeholder="搜索昵称/备注/Key...">
+      </div>
+
+      <section class="card">
+        <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>提交时间 (UTC)</th>
+              <th>昵称</th>
+              <th>API Key</th>
+              <th>备注</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="rows">
+          {% for r in rows %}
+            <tr>
+              <td>{{ r.id }}</td>
+              <td>{{ r.created_at }}</td>
+              <td>{{ r.nickname or "-" }}</td>
+              <td><code class="apikey">{{ r.api_key }}</code></td>
+              <td>{{ r.note or "" }}</td>
+              <td><button class="btn tiny" data-apikey="{{ r.api_key }}">复制</button></td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
+

@@ -1,0 +1,39 @@
+/* Simple clean styles */
+:root{
+  --bg:#f6f8fa;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --accent:#2563eb;
+  --accent-2:#06b6d4;
+  --text:#0f172a;
+}
+html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text)}
+.container{max-width:1000px;margin:24px auto;padding:0 16px}
+.site-header{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:28px 0;border-radius:6px}
+.site-header.slim{padding:18px 0}
+.site-header .lead{opacity:0.95;margin-top:6px}
+.card{background:var(--card);padding:20px;border-radius:8px;box-shadow:0 6px 18px rgba(15,23,42,0.06);margin-top:18px}
+.card.small{max-width:420px;margin:18px auto}
+.form-row{margin-bottom:14px}
+.form-label{display:block;font-weight:600;margin-bottom:6px}
+.form-input,.form-textarea{width:100%;padding:10px;border:1px solid #e6e9ef;border-radius:6px;font-size:14px}
+.form-textarea{min-height:100px}
+.form-actions{display:flex;gap:12px;align-items:center}
+.btn{display:inline-block;padding:8px 12px;border-radius:6px;border:none;cursor:pointer;text-decoration:none;color:var(--text);background:transparent}
+.btn.primary{background:var(--accent);color:white}
+.btn.ghost{border:1px solid rgba(15,23,42,0.08)}
+.btn.tiny{padding:6px 8px;font-size:13px}
+.muted{color:var(--muted);font-weight:400}
+.flash-messages{margin-bottom:12px}
+.flash{padding:10px;border-radius:6px;margin-bottom:8px}
+.flash.success{background:#ecfdf5;color:#065f46;border:1px solid #bbf7d0}
+.flash.error{background:#fff1f2;color:#9f1239;border:1px solid #fecaca}
+.footnote{margin-top:12px;color:var(--muted)}
+.data-table{width:100%;border-collapse:collapse;font-size:14px}
+.data-table th,.data-table td{padding:10px;border-bottom:1px solid #eef2f7;text-align:left}
+.table-wrap{overflow:auto}
+.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:16px}
+.search{padding:8px;border-radius:8px;border:1px solid #e6e9ef;min-width:180px}
+.apikey{display:block;max-width:380px;white-space:normal;word-break:break-all;background:#f8fafc;padding:6px;border-radius:4px}
+@media (max-width:600px){.container{padding:0 12px}.form-actions{flex-direction:column;align-items:stretch}}
+

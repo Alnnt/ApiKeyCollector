@@ -1,0 +1,8 @@
+[project]
+name = "apikeycollector"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.12"
+dependencies = [
+    "waitress>=3.0.2",
+]

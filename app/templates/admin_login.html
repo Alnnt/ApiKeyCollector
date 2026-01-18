@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>管理员登录</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <header class="site-header slim">
+      <div class="container">
+        <h1>管理员登录</h1>
+      </div>
+    </header>
+
+    <main class="container">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-messages">
+            {% for category, msg in messages %}
+              <div class="flash {{ category }}">{{ msg }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <section class="card small">
+        <form class="form" action="{{ url_for('main.admin_login') }}" method="post">
+          <div class="form-row">
+            <label class="form-label">密码</label>
+            <input class="form-input" type="password" name="password" required>
+          </div>
+          <div class="form-actions">
+            <button class="btn primary" type="submit">登录</button>
+            <a class="btn ghost" href="{{ url_for('main.submit_page') }}">返回提交页</a>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
+

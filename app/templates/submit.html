@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>提交 API Key</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1>为“安以陌”AI 项目赞助 API Key</h1>
+        <p class="lead">提交您的 API Key，支持我们调用大模型并推动项目发展。</p>
+      </div>
+    </header>
+
+    <main class="container">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-messages">
+            {% for category, msg in messages %}
+              <div class="flash {{ category }}">{{ msg }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <section class="card">
+        <form class="form" action="{{ url_for('main.submit_api_key') }}" method="post">
+          <div class="form-row">
+            <label class="form-label">API Key <span class="muted">(必填)</span></label>
+            <input class="form-input" type="text" name="api_key" required maxlength="1024" autocomplete="off">
+          </div>
+
+          <div class="form-row">
+            <label class="form-label">昵称 <span class="muted">(可选)</span></label>
+            <input class="form-input" type="text" name="nickname" maxlength="64">
+          </div>
+
+          <div class="form-row">
+            <label class="form-label">备注 <span class="muted">(可选)</span></label>
+            <textarea class="form-textarea" name="note" rows="4" maxlength="1024"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn primary" type="submit">提交并支持项目</button>
+            <a class="btn ghost" href="{{ url_for('main.admin_login') }}">管理员登录</a>
+          </div>
+        </form>
+      </section>
+
+      <footer class="footnote">
+        <p>感谢你的支持 — 我们会妥善保存你的 API Key 并用于“安以陌”AI 项目。</p>
+      </footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
+
